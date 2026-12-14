@@ -1,5 +1,7 @@
 name: build
 on: [push, workflow_dispatch]
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -17,3 +19,9 @@ jobs:
         with:
           name: ds76s-mod
           path: build/libs/*.jar
+      - name: Jar indirme sayfasi
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          rm -f build/libs/*-sources.jar
+          gh release create "build-${{ github.run_number }}" build/libs/*.jar --title "DS76S Mod" --notes "Fabric 1.21.1"
